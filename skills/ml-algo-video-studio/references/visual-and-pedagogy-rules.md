@@ -35,10 +35,16 @@ mechanism directly:
      why `←` and `-` appear in gradient descent, what `Xᵀ`, `(·)⁻¹`, `μ`, `σ`, `ȳ`, `e⁻ᶻ` mean).
    - Remotion `<SyncFormulaPill>` includes a concise 1-line `caption` summarizing the key symbols.
 
-## 4. Mandatory Episode Arc (Summary Before Limitations)
-Before discussing algorithm limitations and previewing `EPxx+1`, ALWAYS include a dedicated
-**Full Summary Act** showing a clean 4-node visual pipeline (`Hypothesis → Loss → Optimization → Evaluation`)
-plus 3 concise core strengths so viewers leave with a complete mental model before exploring edge cases.
+## 4. Mandatory Episode Arc (Rich Opening Context & Summary Before Limitations)
+1. **Act 1 Opening Background MUST Be Rich and Substantial (~60–75s, never a 1-sentence gloss-over)** — include all 4 pillars:
+   - **Historical Origin**: Who proposed the core idea, in what year, and what real scientific/engineering puzzle drove them (e.g., 1838 Verhulst population growth → 1944/1958 Berkson & Cox bioassay probability).
+   - **Deep Continuity Pain Point**: Connect directly to the previous episode by visually proving *at least two* concrete failure modes of the older algorithm (not just a vague verbal claim).
+   - **Real-World Industrial Scenario & Concrete Dataset**: Introduce a relatable modern production task (e.g., credit card fraud detection, medical triage, housing valuation) with real numeric examples that carry through the entire episode.
+   - **Modern Relevance**: Briefly explain why this classical algorithm still matters today (its role in industry and its connection to modern deep learning).
+2. **Dedicated Full Summary Act Before Limitations**:
+   Before discussing algorithm limitations and previewing `EPxx+1`, ALWAYS include a dedicated
+   **Full Summary Act** showing a clean 4-node visual pipeline (`Hypothesis → Loss → Optimization → Evaluation`)
+   plus 3 concise core strengths so viewers leave with a complete mental model before exploring edge cases.
 
 ## 5. Cyber-Holographic Color Semantics (Synced Across Manim & Remotion)
 | Semantic Role | Hex | Usage |
