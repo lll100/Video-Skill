@@ -1,0 +1,126 @@
+{
+  "episode": "EP01",
+  "title": "线性回归与梯度下降",
+  "voice": "zh-CN-YunyangNeural",
+  "rate": "+10%",
+  "fps": 30,
+  "acts": [
+    {
+      "id": "act1",
+      "chapterTitle": "1. 问题与直线模型",
+      "manimScene": "FullAct1_ProblemAndLine",
+      "cues": [
+        { "key": "intro_q", "pause": 0.40, "text": "机器学习最基础的一类任务，是根据历史数据预测连续数值。" },
+        { "key": "hist_1805", "pause": 0.40, "text": "1805年，高斯为从带误差的天文观测中推算轨道，提出了最小二乘法。" },
+        { "key": "data_in", "pause": 0.50, "text": "我们用5套真实二手房贯穿全集：横轴是面积，单位百平米；纵轴是价格，单位百万元。" },
+        { "key": "ask_110", "pause": 0.55, "text": "现在面临一个具体问题：如果新来一套110平米的房子，合理价格是多少？" },
+        { "key": "model_eq", "pause": 0.55, "text": "散点大致呈线性递增，因此建立直线模型：y 帽等于 w 乘 x 加 b。" },
+        { "key": "eq_terms", "pause": 0.55, "text": "公式中 x 是输入面积，y 帽是预测价，w 是斜率单价，b 是截距偏移。" },
+        { "key": "move_b", "pause": 0.50, "text": "看紫色截距 b，它决定直线与纵轴的交点，改变 b，直线整体上下平移。" },
+        { "key": "move_w", "pause": 0.55, "text": "再看青色斜率 w，它对应直角三角形的高宽比，代表每百平米的价格增量。" },
+        { "key": "predict_110", "pause": 0.60, "text": "确定最优的 w 和 b 后，从110平米交到直线即可读出预测价。怎么自动找它？" }
+      ]
+    },
+    {
+      "id": "act2",
+      "chapterTitle": "2. 均方误差的由来",
+      "manimScene": "FullAct2_WhySquareLoss",
+      "cues": [
+        { "key": "need_score", "pause": 0.40, "text": "要让机器挑选最佳直线，必须先定义打分标准，也就是损失函数。" },
+        { "key": "res_def", "pause": 0.45, "text": "对第 i 套房，预测值 y 帽 i 减去真实值 y i 叫做残差，即垂直落差。" },
+        { "key": "sum_cancel", "pause": 0.65, "text": "直接相加行吗？看这条水平线，正负残差搬到数轴上首尾相接，正好抵消成0。" },
+        { "key": "abs_kink", "pause": 0.65, "text": "取绝对值虽不抵消，但在残差为0的谷底有尖角，斜率从负1突变到正1，不可求导。" },
+        { "key": "sq_smooth", "pause": 0.65, "text": "而平方函数处处光滑，切线斜率平稳穿过0，且为严格凸函数，只有一个最低点。" },
+        { "key": "squares_area", "pause": 0.60, "text": "几何上，残差平方就是点与直线间的正方形面积；对 n 个样本求和再除以 n 即均方误差。" },
+        { "key": "why_half", "pause": 0.65, "text": "公式前多乘二分之一不改变最低点位置，只是为了求导时与落下的指数2刚好约掉。" }
+      ]
+    },
+    {
+      "id": "act3",
+      "chapterTitle": "3. 力臂图解偏导数",
+      "manimScene": "FullAct3_LeverArmGradient",
+      "cues": [
+        { "key": "ask_deriv", "pause": 0.45, "text": "有了损失函数，下一步要算偏导数。很多人疑惑：对 w 求导为何要乘 x i？" },
+        { "key": "lever_setup", "pause": 0.50, "text": "用图形直接看本质：固定支点 b，把拟合直线看作一根绕支点旋转的杠杆。" },
+        { "key": "lever_arms", "pause": 0.50, "text": "每个样本的横坐标 x i，就是它距离支点的力臂长度。" },
+        { "key": "lever_rotate", "pause": 0.65, "text": "微调相同斜率，近处短力臂 x1 仅移动0.44，远处长力臂 x5 摆动了1.04，是2.3倍。" },
+        { "key": "torque_eq", "pause": 0.65, "text": "因此偏导公式中，每套房对斜率的拉扯力矩等于残差拉力乘以力臂 x i，再对 n 套房取平均。" },
+        { "key": "bias_arm", "pause": 0.65, "text": "而改变截距 b 是整条直线等距平移，所有样本力臂恒为1，故对 b 求导只是残差平均。" }
+      ]
+    },
+    {
+      "id": "act4",
+      "chapterTitle": "4. 梯度下降与验算",
+      "manimScene": "FullAct4_GradientDirectionAndCalc",
+      "cues": [
+        { "key": "why_minus", "pause": 0.45, "text": "算出偏导数后怎么更新参数？先看损失随斜率变化的曲线，理解公式里的减号。" },
+        { "key": "right_side", "pause": 0.55, "text": "参数在谷底右侧时，切线斜率为正；想往左走，必须从当前值减去一个正数。" },
+        { "key": "left_side", "pause": 0.55, "text": "参数在左侧时，切线斜率为负；同样减去这个负数，负负得正，自然向右走向谷底。" },
+        { "key": "unified_rule", "pause": 0.55, "text": "因此更新公式统一写为：左箭头表示覆盖更新，旧参数减去学习率 η 乘以偏导数。" },
+        { "key": "hand_init", "pause": 0.50, "text": "代入5套房实算一步：初始 w 等于1.50、b 等于1.25，损失 J0 为0.1046。" },
+        { "key": "hand_step", "pause": 0.70, "text": "取步长 η 为0.40更新，得到新参数1.640和1.346，损失切实降到0.0612。" }
+      ]
+    },
+    {
+      "id": "act5",
+      "chapterTitle": "5. 双空间同步收敛",
+      "manimScene": "FullAct5_DualSpaceDescent",
+      "cues": [
+        { "key": "dual_intro", "pause": 0.50, "text": "把两个空间并排来看：右边是参数空间 w 与 b 的等高线，左边是对应的拟合直线。" },
+        { "key": "dual_run", "pause": 0.60, "text": "右边参数点沿垂直于等高线的负梯度每走一步，左边直线同步贴近散点，正方形面积缩小。" },
+        { "key": "dual_conv", "pause": 0.55, "text": "因为损失曲面是严格凸碗，迭代最终稳定停在全局唯一最低点：2.87与0.12。" },
+        { "key": "normal_eq", "pause": 0.70, "text": "正规方程虽能一步算出最优向量 w 星：用特征矩阵 X 转置乘 X 再求逆，乘 X 转置和标签向量 y。" },
+        { "key": "normal_cost", "pause": 0.65, "text": "但特征维度 d 很高时，矩阵求逆复杂度高达 d 的三次方，不如梯度下降通用高效。" }
+      ]
+    },
+    {
+      "id": "act6",
+      "chapterTitle": "6. 学习率与特征缩放",
+      "manimScene": "FullAct6_LearningRateAndScaling",
+      "cues": [
+        { "key": "lr_intro", "pause": 0.45, "text": "梯度下降的效果高度依赖学习率 η。我们并排对比过小、适中与过大三种步长。" },
+        { "key": "lr_run", "pause": 0.65, "text": "过小则步幅太短收敛慢；适中则平稳入谷；过大则会跨过最低点导致误差发散。" },
+        { "key": "scale_formula", "pause": 0.65, "text": "那多特征量纲不同时，到底是什么公式导致了之字折返？回想第3幕的偏导公式：每个权重的梯度都要乘以对应特征值 x。" },
+        { "key": "scale_ratio", "pause": 0.70, "text": "设面积 x1 约100平米、房间数 x2 约2间，相差50倍。代入偏导公式，面积权重 w1 的梯度天然比房间权重 w2 大50倍，等高线在纵轴极陡、横轴极缓，被压成狭长椭圆。" },
+        { "key": "scale_overshoot", "pause": 0.75, "text": "关键冲突出现在更新公式：w1 和 w2 共用同一个学习率 η。为了推着平缓的横轴 w2 往前挪一小步，η 不能太小；但代入纵轴 w1 的更新式，乘以极大的偏导后，单步位移直接跨过谷底中轴，冲到了对岸。" },
+        { "key": "scale_flip", "pause": 0.75, "text": "一过中轴，纵轴偏导立刻从正变负，下一步减去这个大负数又狠狠拉回原岸；横轴每步只慢挪一点，纵轴却因反复过冲变号来回反弹，合成路径必然是锯齿状之字折返。" },
+        { "key": "scale_norm", "pause": 0.75, "text": "解决根源就是标准化公式 x 撇等于 x 减均值 μ 再除标准差 σ：减 μ 归零中心，除 σ 把 x1 和 x2 缩放到同一量级。右图两轴偏导大小相当，等高线变回正圆，同一 η 下不再过冲，几步直达圆心。" }
+      ]
+    },
+    {
+      "id": "act7",
+      "chapterTitle": "7. 测试集与 R² 详解",
+      "manimScene": "FullAct7_EvaluationAndR2",
+      "cues": [
+        { "key": "test_split", "pause": 0.50, "text": "模型好不好不能只看训练集。我们锁定参数，用未参与训练的3套新房源做测试。" },
+        { "key": "rmse_explain", "pause": 0.65, "text": "RMSE 公式对 m 个测试样本的预测平方误差求平均再开根号，把单位从平方万元还原为3.37万元。" },
+        { "key": "r2_sst", "pause": 0.70, "text": "再看决定系数 R 平方。先算测试集真实均价 y 杠等于3.29百万。左图是最笨的基准模型：不看面积一律猜均价，3块大灰方块面积之和就是总平方和 SST，即数据本身的总波动。" },
+        { "key": "r2_sse", "pause": 0.70, "text": "右图是用回归直线预测后仍然剩下的误差，3块极小金方块面积之和就是残差平方和 SSE，只有0.0034。" },
+        { "key": "r2_formula", "pause": 0.70, "text": "SSE 除以 SST 是模型没能消除的残余误差占比，仅0.12%；用1减去它就是 R 平方等于0.9988，代表模型成功解释的波动比例。" }
+      ]
+    },
+    {
+      "id": "act8",
+      "chapterTitle": "8. 本集系统总结",
+      "manimScene": "FullAct8_FullSummary",
+      "cues": [
+        { "key": "sum_flow", "pause": 0.55, "text": "在看局限之前，先回顾整集建立的监督学习四步标准流程。" },
+        { "key": "sum_step12", "pause": 0.60, "text": "第一步建立线性假设 y 帽等于 wx 加 b；第二步用光滑可导的均方误差 J 量化好坏。" },
+        { "key": "sum_step34", "pause": 0.60, "text": "第三步配合特征标准化，用梯度下降沿负梯度找到全局最优解；第四步在独立测试集上用 RMSE 和 R 平方客观验收。" },
+        { "key": "sum_pros", "pause": 0.65, "text": "线性回归的优点非常突出：逻辑简洁、凸优化无局部极小陷阱，且每个权重系数都具备清晰的业务可解释性。" }
+      ]
+    },
+    {
+      "id": "act9",
+      "chapterTitle": "9. 局限与过渡 EP02",
+      "manimScene": "FullAct9_LimitationsAndNext",
+      "cues": [
+        { "key": "limit_intro", "pause": 0.45, "text": "掌握完整流程后，我们也要看清线性回归的适用边界。" },
+        { "key": "outlier_fail", "pause": 0.70, "text": "看左图：若混入一套极端高价异常房，平方误差会放大它的惩罚，拉出巨型红方块，明显拽偏拟合直线。" },
+        { "key": "class_fail", "pause": 0.65, "text": "再看右图：面对0和1二分类任务，直线两端直接超出0到1范围，无法作为合法概率。" },
+        { "key": "sigmoid_eq", "pause": 0.75, "text": "把直线弯曲成这条绿色 Sigmoid 曲线：公式1除以1加 e 的负 z 次方，当 z 极大时指数趋近0、结果趋近1；z 极负时分母极大、结果趋近0，严格锁在0到1之间。" },
+        { "key": "next_ep02", "pause": 0.75, "text": "如何围绕 Sigmoid 曲线构建分类概率模型与交叉熵损失？这就是下一集 EP02 逻辑回归的核心，我们下期见。" }
+      ]
+    }
+  ]
+}
