@@ -1,11 +1,13 @@
 # Visual Aesthetics & Pedagogical Standards
 
-## 1. Narrative Tone & Anti-Hype Rules
-- **Calm, clear, causal**: Explain *why* a mathematical step is necessary before showing the formula.
+## 1. Narrative Tone, Plain-Language First & Anti-Hype Rules
+- **Accessible yet rigorous ("先大白话讲清为什么，再落专业名词与公式")**:
+  - Never dump academic jargon cold (e.g., “对数几率”, “交叉熵”, “L2正则”, “混淆矩阵”, “AUC”) without first stating the everyday intuition and *why* the previous step breaks without it.
+  - Always follow the 3-beat rhythm: **Pain point / Motivation ("为什么要做这一步") → Plain intuition / Analogy ("大白话怎么理解") → Formal term & exact equation ("专业叫什么 + 公式逐项解释")**.
 - **Forbidden language**: Never use clickbait, sensational, or hyperbolic phrasing such as
   “生死对决”, “算到炸机”, “封神”, “降维打击”, “魔法”, “崩盘”, “战神”.
-- **Subtitle pacing**: Write concise spoken sentences (22–42 Chinese characters per cue) so
-  subtitles stay 1–2 crisp lines at the bottom without crowding the visual stage.
+- **Subtitle pacing**: Write natural spoken sentences (25–55 Chinese characters per cue) so
+  subtitles wrap cleanly into 1–2 lines at the bottom without crowding the visual stage.
 
 ## 2. Visual-Proof First (No PPT Text Walls)
 Never present walls of explanatory bullet-point cards when a geometric animation can show the
